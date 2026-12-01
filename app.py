@@ -12,21 +12,30 @@ import os
 face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 
 # ✅ Load the trained emotion recognition model
-model = load_model('best_emotion_model.keras', compile=False)
+model = load_model('cnn_custom_second_model.keras', compile=False)
 
 # ✅ Emotion classes
-classes = ['Angry', 'Disgust', 'Fear', 'Happy', 'Sad', 'Surprise', 'Neutral']
+classes = [
+    'Angry',
+    'Disgust',
+    'Fear',
+    'Happy',
+    'Neutral',
+    'Sad',
+    'Surprise'
+]
 
 
 # ✅ Preprocessing function
 def preprocess_face(face_img):
     face = cv2.resize(face_img, (48, 48))
     face = cv2.cvtColor(face, cv2.COLOR_BGR2GRAY)
-    face = face / 255.0
+    face = face.astype("float32")
+
     face = np.expand_dims(face, axis=-1)
     face = np.expand_dims(face, axis=0)
-    return face
 
+    return face
 
 # ✅ Prediction function
 def predict_emotion(face_img):
