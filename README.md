@@ -1,110 +1,91 @@
-# DeepFER – Facial Emotion Recognition Using Deep Learning
+# Deep Emotion – Facial Expression Recognition
 
 ## Overview
+Deep Emotion is a facial emotion recognition application that uses a Convolutional Neural Network (CNN) to predict human facial expressions from camera input.
 
-DeepFER is a facial emotion recognition application built using Python, TensorFlow, Keras, OpenCV, and Streamlit.
-
-The application detects faces in an uploaded image and predicts the corresponding facial emotion using a pre-trained deep learning model.
+The project uses OpenCV for face detection and a trained deep learning model for emotion classification. A Streamlit interface allows users to interact with the application.
 
 ## Features
+- Real-time webcam-based face detection
+- Facial emotion classification
+- Seven emotion categories
+- Interactive Streamlit web interface
 
-- Upload an image for facial emotion recognition.
-- Detect faces using OpenCV Haar Cascade.
-- Predict emotions using a pre-trained Keras model.
-- Display detected faces with emotion labels.
-- Support seven emotion categories.
+## Technologies Used
+- Python
+- TensorFlow / Keras
+- OpenCV
+- NumPy
+- Streamlit
+- Convolutional Neural Networks (CNN)
 
 ## Emotion Categories
+The model predicts seven emotions:
 
-- Angry
-- Disgust
-- Fear
-- Happy
-- Sad
-- Surprise
-- Neutral
+1. Angry
+2. Disgust
+3. Fear
+4. Happy
+5. Neutral
+6. Sad
+7. Surprise
 
-## Technology Stack
+## Model Details
+The application currently uses:
 
-- **Programming Language:** Python
-- **Deep Learning:** TensorFlow, Keras
-- **Computer Vision:** OpenCV
-- **Web Application:** Streamlit
-- **Numerical Processing:** NumPy
-- **Image Processing:** Pillow
+`cnn_custom_second_model.keras`
 
-## How It Works
+- Input image size: 48 × 48 pixels
+- Input channels: Grayscale
+- Output classes: 7
+- Image normalization: Handled by the model's internal Rescaling layer
 
-1. The user uploads an image through the Streamlit interface.
-2. OpenCV detects faces using a Haar Cascade classifier.
-3. Each detected face is resized to 48 × 48 pixels.
-4. The face image is converted to grayscale and normalized.
-5. The pre-trained CNN model predicts the facial emotion.
-6. The application displays the predicted emotion with a bounding box.
+## Model Evaluation
+The selected model achieved approximately **65.35% accuracy** on the available preprocessed validation dataset.
+
+**Note:** This is a preliminary validation result, not an independent test-set result. Duplicate images were identified across the training and validation datasets, so data leakage may affect the reported performance.
 
 ## Project Structure
-
 ```text
-DeepFER/
+DeepFER-GitHub/
 │
 ├── app.py
 ├── best_emotion_model.keras
-├── requirements.txt
+├── cnn_custom_second_model.keras
 ├── README.md
-└── .gitignore
+└── other project files
 ```
 
-## Installation and Setup
+## Installation and Execution
 
 ### 1. Clone the repository
-
 ```bash
 git clone https://github.com/Varunvelagandula/Deep-Emotion-Facial-Expression-Recognition-Using-Attentional-Convolutional-Neural-Network---Python.git
+```
+
+### 2. Navigate to the project directory
+```bash
 cd Deep-Emotion-Facial-Expression-Recognition-Using-Attentional-Convolutional-Neural-Network---Python
 ```
 
-### 2. Create a virtual environment
-
+### 3. Install dependencies
+Install the required Python packages used by the application:
 ```bash
-python -m venv venv
+pip install streamlit tensorflow opencv-python numpy
 ```
 
-### 3. Activate the environment (Windows)
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-### 4. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Run the application
-
+### 4. Run the application
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
-
-## Model
-
-The application uses the pre-trained model `best_emotion_model.keras` to classify facial expressions into seven emotion categories.
-
-## Current Testing
-
-The image-upload workflow, face detection, and emotion prediction have been tested locally.
+Open the local URL displayed in the terminal to access the application.
 
 ## Future Improvements
-
-- Improve face detection under different lighting conditions.
-- Evaluate model performance on additional datasets.
-- Extend testing to webcam and real-time video input.
+- Improve model accuracy and generalization.
+- Evaluate the model on a separate, leakage-free test dataset.
+- Improve recognition under different lighting conditions.
+- Optimize real-time prediction performance.
 
 ## Author
-
 **Varun Velagandula**
-
-GitHub: https://github.com/Varunvelagandula
