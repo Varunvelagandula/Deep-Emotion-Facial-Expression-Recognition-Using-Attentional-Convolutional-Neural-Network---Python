@@ -1,262 +1,110 @@
-# 😊 Deep Emotion Facial Expression Recognition Using Attentional CNN
+# DeepFER – Facial Emotion Recognition Using Deep Learning
 
-## 📌 Overview
+## Overview
 
-Deep Emotion is a Facial Expression Recognition (FER) system developed using PyTorch and Convolutional Neural Networks (CNNs). The model incorporates a Spatial Transformer Network (STN) to automatically focus on important facial regions before classification, improving the network's ability to recognize human emotions from facial images.
+DeepFER is a facial emotion recognition application built using Python, TensorFlow, Keras, OpenCV, and Streamlit.
 
-The system is trained on grayscale facial images and classifies them into seven emotion categories. It also supports TensorBoard visualization and class-weighted loss functions to address class imbalance during training.
+The application detects faces in an uploaded image and predicts the corresponding facial emotion using a pre-trained deep learning model.
 
----
+## Features
 
-## 🎯 Objectives
+- Upload an image for facial emotion recognition.
+- Detect faces using OpenCV Haar Cascade.
+- Predict emotions using a pre-trained Keras model.
+- Display detected faces with emotion labels.
+- Support seven emotion categories.
 
-* Detect and classify human emotions from facial images.
-* Improve feature extraction using Spatial Transformer Networks (STN).
-* Train a robust deep learning model using PyTorch.
-* Handle imbalanced emotion datasets using weighted loss functions.
-* Visualize training performance using TensorBoard.
+## Emotion Categories
 
----
+- Angry
+- Disgust
+- Fear
+- Happy
+- Sad
+- Surprise
+- Neutral
 
-## 🛠️ Technologies Used
+## Technology Stack
 
-* Python
-* PyTorch
-* Torchvision
-* TensorBoard
-* NumPy
-* Pillow (PIL)
-* CUDA (GPU Acceleration)
-* Convolutional Neural Networks (CNN)
-* Spatial Transformer Networks (STN)
-* Deep Learning
-* Computer Vision
+- **Programming Language:** Python
+- **Deep Learning:** TensorFlow, Keras
+- **Computer Vision:** OpenCV
+- **Web Application:** Streamlit
+- **Numerical Processing:** NumPy
+- **Image Processing:** Pillow
 
----
+## How It Works
 
-## 📂 Project Structure
+1. The user uploads an image through the Streamlit interface.
+2. OpenCV detects faces using a Haar Cascade classifier.
+3. Each detected face is resized to 48 × 48 pixels.
+4. The face image is converted to grayscale and normalized.
+5. The pre-trained CNN model predicts the facial emotion.
+6. The application displays the predicted emotion with a bounding box.
+
+## Project Structure
 
 ```text
-Deep-Emotion-Facial-Expression-Recognition/
+DeepFER/
 │
-├── data_loaders.py      # Dataset loading and preprocessing
-├── deep_emotion.py      # CNN + STN model architecture
-├── generate_data.py     # Dataset generation and splitting
-├── main.py              # Training pipeline with TensorBoard support
-├── visualize.py         # Visualization utilities
+├── app.py
+├── best_emotion_model.keras
+├── requirements.txt
 ├── README.md
+└── .gitignore
 ```
 
----
+## Installation and Setup
 
-## 🧠 Model Architecture
-
-```text
-Input Image (48×48 Grayscale)
-            │
-            ▼
-Spatial Transformer Network (STN)
-            │
-            ▼
-Convolution Layer 1
-            │
-            ▼
-Convolution Layer 2
-            │
-            ▼
-Max Pooling
-            │
-            ▼
-Convolution Layer 3
-            │
-            ▼
-Convolution Layer 4
-            │
-            ▼
-Batch Normalization
-            │
-            ▼
-Max Pooling
-            │
-            ▼
-Dropout
-            │
-            ▼
-Fully Connected Layer
-            │
-            ▼
-Output Layer (7 Classes)
-```
-
----
-
-## 😀 Emotion Classes
-
-The model predicts the following emotions:
-
-* Angry
-* Disgust
-* Fear
-* Happy
-* Sad
-* Surprise
-* Neutral
-
----
-
-## ⚙️ Features
-
-* Facial Emotion Recognition using Deep Learning
-* Spatial Transformer Network (Attention Mechanism)
-* CNN-based Feature Extraction
-* TensorBoard Training Visualization
-* GPU Training Support (CUDA)
-* Class-Weighted Loss for Imbalanced Datasets
-* Automatic Dataset Preparation
-* Validation Accuracy Monitoring
-
----
-
-## 📊 Dataset
-
-The project uses a Kaggle facial expression dataset containing grayscale facial images and emotion labels.
-
-Expected files:
-
-```text
-dataset/
-│
-├── train.csv
-├── test.csv
-```
-
-During preprocessing, the dataset is automatically split into:
-
-```text
-train/
-val/
-test/
-```
-
-using the dataset generation utilities.
-
----
-
-## 🚀 Installation
-
-### Clone Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Varunvelagandula/Deep-Emotion-Facial-Expression-Recognition.git
-cd Deep-Emotion-Facial-Expression-Recognition
+git clone https://github.com/Varunvelagandula/Deep-Emotion-Facial-Expression-Recognition-Using-Attentional-Convolutional-Neural-Network---Python.git
+cd Deep-Emotion-Facial-Expression-Recognition-Using-Attentional-Convolutional-Neural-Network---Python
 ```
 
-### Install Dependencies
+### 2. Create a virtual environment
 
 ```bash
-pip install torch torchvision numpy pillow tensorboard
+python -m venv venv
 ```
 
----
+### 3. Activate the environment (Windows)
 
-## ▶️ Dataset Setup
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
-Generate training, validation, and testing images:
+### 4. Install dependencies
 
 ```bash
-python main.py --setup True --data dataset_path
+pip install -r requirements.txt
 ```
 
----
-
-## ▶️ Train the Model
-
-Default Training:
+### 5. Run the application
 
 ```bash
-python main.py --train True --data dataset_path
+streamlit run app.py
 ```
 
-Custom Hyperparameters:
+The application will open in your browser.
 
-```bash
-python main.py \
---train True \
---data dataset_path \
---hyperparams True \
---epochs 100 \
---learning_rate 0.005 \
---batch_size 128
-```
+## Model
 
-Training with Class Weights:
+The application uses the pre-trained model `best_emotion_model.keras` to classify facial expressions into seven emotion categories.
 
-```bash
-python main.py \
---train True \
---data dataset_path \
---cweights True
-```
+## Current Testing
 
----
+The image-upload workflow, face detection, and emotion prediction have been tested locally.
 
-## 📈 TensorBoard Visualization
+## Future Improvements
 
-Launch TensorBoard:
+- Improve face detection under different lighting conditions.
+- Evaluate model performance on additional datasets.
+- Extend testing to webcam and real-time video input.
 
-```bash
-tensorboard --logdir=runs
-```
+## Author
 
-Open:
+**Varun Velagandula**
 
-```text
-http://localhost:6006
-```
-
-Track:
-
-* Training Loss
-* Validation Loss
-* Training Accuracy
-* Validation Accuracy
-
----
-
-## 💾 Model Output
-
-After training, model weights are saved automatically:
-
-```text
-deep_emotion-{epochs}-{batch_size}-{learning_rate}.pt
-```
-
-Example:
-
-```text
-deep_emotion-100-128-0.005.pt
-```
-
----
-
-## 🎯 Applications
-
-* Human-Computer Interaction
-* Smart Surveillance Systems
-* Emotion-Aware AI Applications
-* Mental Health Monitoring
-* Educational Technologies
-* Customer Sentiment Analysis
-* Social Robotics
-
----
-
-## 🔮 Future Improvements
-
-* Real-Time Webcam Emotion Detection
-* Video-Based Emotion Recognition
-* Transfer Learning with ResNet/EfficientNet
-* Deployment as a Web Application
-* Mobile Application Integration
-
-
+GitHub: https://github.com/Varunvelagandula

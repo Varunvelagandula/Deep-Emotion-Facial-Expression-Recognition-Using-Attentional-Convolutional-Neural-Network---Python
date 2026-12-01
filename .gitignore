@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+original_images/
+preprocessed_images/
+cnn_custom_first_model.keras
+cnn_custom_second_model.keras
+cnn_custom_third_model.keras
+Transfer_learning_efficientnet_model.keras
+final_transfer_learning emotion_recognition_model.keras
